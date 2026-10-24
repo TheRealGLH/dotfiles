@@ -1,7 +1,7 @@
-return {
-    "lewis6991/gitsigns.nvim",
-    config = function ()
-        require('gitsigns').setup()
-    end
+local M = {}
 
-}
+function M.setup()
+    require('gitsigns').setup()
+end
+
+return M

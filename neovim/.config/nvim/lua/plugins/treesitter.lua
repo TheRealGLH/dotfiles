@@ -1,13 +1,24 @@
-return {
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
-    config = function()
-        local config = require("nvim-treesitter.configs")
-        config.setup( {
-            auto_install = true,
-            ensure_installed = {"lua", "javascript", "css", "typescript", "java", "c_sharp", "cpp", "scss", "json", "gitignore", "html", "javascript", "xml", "yaml", "angular", "vue"},
-            highlight = { enable = true},
-            indent = { enable = true }
-        })
-        end
-}
+local M = {}
+
+function M.setup()
+    pcall(vim.cmd, "packadd nvim-treesitter")
+
+    local ok, treesitter = pcall(require, "nvim-treesitter")
+    if not ok then
+        vim.schedule(function()
+            vim.notify("nvim-treesitter is not available yet; skipping treesitter setup", vim.log.levels.WARN)
+        end)
+        return
+    end
+
+    treesitter.setup({})
+
+    -- Approximate previous highlight behavior by starting treesitter for regular file buffers.
+    vim.api.nvim_create_autocmd("FileType", {
+        callback = function(args)
+            pcall(vim.treesitter.start, args.buf)
+        end,
+    })
+end
+
+return M

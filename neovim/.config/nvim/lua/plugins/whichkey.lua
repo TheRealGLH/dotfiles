@@ -1,21 +1,14 @@
-return {
-  "folke/which-key.nvim",
-  event = "VeryLazy",
-  opts = {
-    -- your configuration comes here
-    -- or leave it empty to use the default settings
-    -- refer to the configuration section below
-  },
-  keys = {
-    {
-      "<leader>?",
-      function()
-        require("which-key").show({ 
-          global = false,
-          keys = "<leader>P"
-        })
-      end,
-      desc = "Buffer Local Keymaps (which-key)",
-    },
-  },
-}
+local M = {}
+
+function M.setup()
+  require("which-key").setup({})
+
+  vim.keymap.set("n", "<leader>?", function()
+    require("which-key").show({
+      global = false,
+      keys = "<leader>P"
+    })
+  end, { desc = "Buffer Local Keymaps (which-key)" })
+end
+
+return M
