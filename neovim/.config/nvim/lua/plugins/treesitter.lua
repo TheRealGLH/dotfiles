@@ -13,6 +13,14 @@ function M.setup()
 
     treesitter.setup({})
 
+    treesitter.install({
+        "vue",
+        "javascript",
+        "typescript",
+        "html",
+        "css",
+    }):wait(300000)
+
     -- Approximate previous highlight behavior by starting treesitter for regular file buffers.
     vim.api.nvim_create_autocmd("FileType", {
         callback = function(args)
