@@ -84,8 +84,7 @@ source "${ZINIT_HOME}/zinit.zsh"
 #GPG config
 export GPG_TTY=$(tty)
 
-export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS'
-  --tmux center,80%,70%
+_fzf_base_opts=$FZF_DEFAULT_OPTS'
   --color=fg:white,fg+:#d0d0d0,bg:-1,bg+:#44475A
   --color=hl:#6272A4,hl+:#6272A4,info:#FFB86C,marker:green
   --color=prompt:#BD93F9,spinner:#af5fff,pointer:#BD93F9,header:red
@@ -93,6 +92,23 @@ export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS'
   --border="rounded" --border-label="" --preview-window="border-rounded" --prompt="> "
   --marker=">" --pointer=" " --separator="─" --scrollbar="│"
   --layout="reverse-list" --info="right"'
+export FZF_DEFAULT_OPTS=$_fzf_base_opts
+
+# Only use a centered tmux popup when the current pane is too small for an inline menu
+_fzf_min_lines=${FZF_POPUP_MIN_LINES:-20}
+_fzf_min_cols=${FZF_POPUP_MIN_COLS:-80}
+_fzf_update_popup() {
+  if [[ -n $TMUX ]] && (( LINES < _fzf_min_lines || COLUMNS < _fzf_min_cols )); then
+    export FZF_DEFAULT_OPTS="$_fzf_base_opts --tmux center,80%,70%"
+    zstyle ':fzf-tab:*' fzf-flags --tmux=center,80%,70%
+  else
+    export FZF_DEFAULT_OPTS=$_fzf_base_opts
+    zstyle -d ':fzf-tab:*' fzf-flags
+  fi
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _fzf_update_popup
+TRAPWINCH() { _fzf_update_popup }
 
 # For Ctrl+T file search widget
 export FZF_CTRL_T_OPTS="--preview 'cat -n {}'"
@@ -109,7 +125,6 @@ zinit light Aloxaf/fzf-tab
 # NOTE: This may lead to unexpected behavior since some flags break this plugin. See Aloxaf/fzf-tab#455.
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
 zstyle ':fzf-tab:*' fzf-pad 4
-zstyle ':fzf-tab:*' fzf-flags --tmux=center,80%,70%
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
 
