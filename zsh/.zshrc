@@ -85,6 +85,7 @@ source "${ZINIT_HOME}/zinit.zsh"
 export GPG_TTY=$(tty)
 
 export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS'
+  --tmux center,80%,70%
   --color=fg:white,fg+:#d0d0d0,bg:-1,bg+:#44475A
   --color=hl:#6272A4,hl+:#6272A4,info:#FFB86C,marker:green
   --color=prompt:#BD93F9,spinner:#af5fff,pointer:#BD93F9,header:red
@@ -108,6 +109,7 @@ zinit light Aloxaf/fzf-tab
 # NOTE: This may lead to unexpected behavior since some flags break this plugin. See Aloxaf/fzf-tab#455.
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
 zstyle ':fzf-tab:*' fzf-pad 4
+zstyle ':fzf-tab:*' fzf-flags --tmux=center,80%,70%
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
 
