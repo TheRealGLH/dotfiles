@@ -5,7 +5,13 @@
     "sessionUrl": false
   },
   "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "oh-my-posh claude --config ~/dracula-modified.omp.json",
+    "padding": 0
+  },
   "syntaxHighlightingDisabled": false,
+  "tui": "fullscreen",
   "theme": "dark-ansi",
-  "tui": "fullscreen"
+  "agentPushNotifEnabled": true
 }

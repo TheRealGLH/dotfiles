@@ -62,7 +62,8 @@
             "mapped_shell_names": {
               "pwsh": "\ue683 ",
               "zsh": "\uf295 ",
-              "bash": "\ue691 "
+              "bash": "\ue691 ",
+              "claude": "\uec82 "
             }
           }
         },
@@ -179,6 +180,32 @@
           "type": "rust",
           "style": "diamond",
           "template": " \udb85\ude17 {{ .Full }} "
+        },
+        {
+          "type": "git",
+          "style": "diamond",
+          "properties": {
+            "cache_duration": "none",
+            "fetch_status": true,
+            "branch_icon": "\uE0A0 "
+          },
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "template": "{{ if eq .Shell \"claude\" }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ end }}",
+          "foreground": "p:yellow",
+          "background": "transparent"
+        },
+        {
+          "type": "project",
+          "style": "diamond",
+          "properties": {
+            "cache_duration": "none"
+          },
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "template": "{{ if eq .Shell \"claude\" }}{{ if .Name }} {{ if .Type }}{{ .Type }} {{ end }}{{ .Name }}{{ if .Version }} {{ .Version }}{{ end }} {{ end }}{{ end }}",
+          "foreground": "p:pink",
+          "background": "transparent"
         }
       ]
     },
@@ -223,7 +250,7 @@
           },
           "leading_diamond": "\ue0b6",
           "trailing_diamond": "\ue0b0",
-          "template": " ~>",
+          "template": "{{ if ne .Shell \"claude\" }} ~>{{ end }}",
           "foreground": "p:fg",
           "type": "text",
           "style": "plain"
