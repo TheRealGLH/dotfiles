@@ -85,10 +85,10 @@ source "${ZINIT_HOME}/zinit.zsh"
 export GPG_TTY=$(tty)
 
 _fzf_base_opts=$FZF_DEFAULT_OPTS'
-  --color=fg:white,fg+:#d0d0d0,bg:-1,bg+:#44475A
-  --color=hl:#6272A4,hl+:#6272A4,info:#FFB86C,marker:green
-  --color=prompt:#BD93F9,spinner:#af5fff,pointer:#BD93F9,header:red
-  --color=border:#6272A4,label:#6272A4,query:#F8F8F2
+  --color=fg:-1,fg+:-1:bold,bg:-1,bg+:bright-black
+  --color=hl:blue,hl+:blue,info:bright-yellow,marker:green
+  --color=prompt:blue,spinner:magenta,pointer:blue,header:red
+  --color=border:bright-black,label:bright-black,query:-1
   --border="rounded" --border-label="" --preview-window="border-rounded" --prompt="> "
   --marker=">" --pointer=" " --separator="─" --scrollbar="│"
   --layout="reverse-list" --info="right"'
