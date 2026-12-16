@@ -1,0 +1,11 @@
+{
+  "name": "ANSI (subtle)",
+  "base": "dark-ansi",
+  "overrides": {
+    "userMessageBackground": "ansi:black",
+    "userMessageBackgroundHover": "ansi:blackBright",
+    "composerSidebarBackground": "ansi:black",
+    "memoryBackgroundColor": "ansi:black",
+    "selectionBg": "ansi:blackBright"
+  }
+}
