@@ -1,7 +1,7 @@
 local M = {}
 
 function M.setup()
-    local dap, dapui, colors = require("dap"), require("dapui"), require("dracula").colors()
+    local dap, dapui = require("dap"), require("dapui")
     dapui.setup()
     dap.listeners.before.attach.dapui_config = function()
         dapui.open()
@@ -49,9 +49,7 @@ function M.setup()
         },
     }
 
-    vim.api.nvim_set_hl(0, 'DapBreakpoint', { ctermbg = 0, fg = colors.red, bg = colors.visual })
-    vim.api.nvim_set_hl(0, 'DapLogPoint', { ctermbg = 0, fg = colors.blue, bg = colors.visual })
-    vim.api.nvim_set_hl(0, 'DapStopped', { ctermbg = 0, fg = colors.green, bg = colors.visual })
+    -- DapBreakpoint / DapLogPoint / DapStopped colours come from colors/terminal.lua.
     vim.fn.sign_define('DapBreakpoint', { text='', texthl='DapBreakpoint', linehl='DapBreakpoint', numhl='DapBreakpoint' })
     vim.fn.sign_define('DapBreakpointCondition', { text='', texthl='DapBreakpoint', linehl='DapBreakpoint', numhl='DapBreakpoint' })
     vim.fn.sign_define('DapBreakpointRejected', { text='', texthl='DapBreakpoint', linehl='DapBreakpoint', numhl= 'DapBreakpoint' })

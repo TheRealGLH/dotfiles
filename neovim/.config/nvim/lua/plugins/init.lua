@@ -3,7 +3,6 @@ local gh = function(repo)
 end
 
 vim.pack.add({
-  { src = gh("Mofiqul/dracula.nvim"), name = "dracula" },
   { src = gh("nvim-lua/plenary.nvim") },
   { src = gh("nvim-tree/nvim-web-devicons") },
   { src = gh("MunifTanjim/nui.nvim") },
@@ -38,7 +37,8 @@ vim.pack.add({
 })
 
 -- Keep colorscheme setup first to avoid highlight flicker from later plugin setup.
-require("plugins.dracula").setup()
+-- colors/terminal.lua: ANSI-only scheme that follows the terminal's palette.
+vim.cmd.colorscheme("terminal")
 
 require("plugins.mason-lsp").setup()
 require("plugins.autocomplete").setup()

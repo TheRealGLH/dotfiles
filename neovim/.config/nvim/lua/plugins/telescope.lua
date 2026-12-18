@@ -95,7 +95,6 @@ function M.setup()
     { noremap = true, silent = true, desc = "LSP References for symbol under cursor" })
   vim.keymap.set('n', '<leader>ds', builtin.lsp_document_symbols, { desc = "LSP all symbols in document" })
   vim.keymap.set('n', '<leader>dk', builtin.diagnostics, { desc = "Diagnostics for all open buffers" })
-  vim.api.nvim_set_hl(0, "TelescopeNormal", { bg = "none" })
 end
 
 return M

@@ -1,16 +1,10 @@
 local M = {}
 
 function M.setup()
-    local dracula_customized = require('lualine.themes.dracula')
-    dracula_customized.normal.c.bg = 'transparent';
-    dracula_customized.visual.c.bg = 'transparent';
-    dracula_customized.insert.c.bg = 'transparent';
-    dracula_customized.replace.c.bg = 'transparent';
-    dracula_customized.command.c.bg = 'transparent';
-    dracula_customized.inactive.c.bg = 'transparent';
-    require("lualine").setup({
+    local theme = require("plugins.lualine-theme")
+    local config = {
         options = {
-            theme = dracula_customized,
+            theme = theme(),
             disabled_filetypes = {
                 --'neo-tree',
                 --'toggleterm',
@@ -65,6 +59,16 @@ function M.setup()
                 { 'location', separator = { left = '', right = '' }, left_padding = 2 },
             },
         }
+    }
+    require("lualine").setup(config)
+
+    -- Rebuild the theme when the terminal flips between light and dark.
+    vim.api.nvim_create_autocmd("ColorScheme", {
+        group = vim.api.nvim_create_augroup("lualine-ansi-theme", { clear = true }),
+        callback = function()
+            config.options.theme = theme()
+            require("lualine").setup(config)
+        end,
     })
 end
 

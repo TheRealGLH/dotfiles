@@ -10,10 +10,6 @@ vim.g.mapleader = " "
 vim.g.health = { style = 'float' }
 vim.keymap.set('n', '<leader>n', ':set number relativenumber!<CR>', { desc = "Toggle relative/ absolute line numbers" })
 vim.opt.showmode = false
-vim.cmd [[
-  highlight Normal guibg=none
-  highlight NonText guibg=none
-  highlight Normal ctermbg=none
-  highlight NonText ctermbg=none
-  highlight MatchParen gui=bold
-]]
+-- Use the terminal's own 16-colour palette (see colors/terminal.lua) instead of
+-- 24-bit colours, so Neovim follows the terminal's light/dark theme.
+vim.opt.termguicolors = false
