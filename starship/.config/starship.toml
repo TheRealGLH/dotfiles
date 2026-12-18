@@ -1,0 +1,99 @@
+add_newline = false
+command_timeout = 1000
+
+format = """
+$os$shell$directory$git_branch$git_status$nodejs$dotnet$rust
+$character"""
+right_format = "$aws$status"
+
+palette = "dracula"
+
+[palettes.dracula]
+bg = "#282A36"
+black = "#191A21"
+blue = "#D6ACFF"
+cyan = "#8BE9FD"
+fg = "#F8F8F2"
+green = "#50FA7B"
+orange = "#FFB86C"
+pink = "#FF79C6"
+purple = "#BD93F9"
+red = "#FF5555"
+selection = "#44475A"
+white = "#ABB2BF"
+yellow = "#F1FA8C"
+
+[os]
+disabled = false
+format = "[$symbol]($style)"
+style = "fg:fg"
+
+[os.symbols]
+Macos = " "
+Linux = "󰌽 "
+Windows = "󰍲 "
+
+[shell]
+disabled = false
+format = "[$indicator]($style)"
+style = "fg:fg"
+bash_indicator = " "
+zsh_indicator = "󰬡 "
+fish_indicator = "󰈺 "
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "fg:purple"
+home_symbol = ""
+read_only = " "
+truncation_length = 0
+truncation_symbol = "…/"
+
+[directory.substitutions]
+".config" = "󰒓"
+"Code" = "󰊠"
+"Developer" = "󰊠"
+"Personal" = " 󰊠"
+"School" = "󰊠 󰑴"
+"Work" = "󰊠 󰏗"
+"Horizon" = "󰊠 󰘦"
+"Downloads" = "󰉍"
+
+[git_branch]
+format = "[$symbol$branch(:$remote_branch)]($style) "
+symbol = ""
+style = "fg:yellow"
+
+[git_status]
+format = "([$all_status$ahead_behind$stashed]($style)) "
+style = "fg:yellow"
+stashed = " ${count}"
+
+[nodejs]
+format = "[  $version ]($style)"
+style = "fg:pink"
+
+[dotnet]
+format = "[ 󰪮 $version ]($style)"
+style = "fg:pink"
+
+[rust]
+format = "[  $version ]($style)"
+style = "fg:pink"
+
+[aws]
+format = "[ $symbol$profile( @$region) ]($style)"
+symbol = "󰸏"
+style = "fg:yellow"
+
+[status]
+disabled = false
+format = "[ $status ]($style)"
+style = "fg:red"
+
+[character]
+success_symbol = "[~>](fg:fg)"
+error_symbol = "[~>](fg:red)"
+
+[username]
+disabled = true
