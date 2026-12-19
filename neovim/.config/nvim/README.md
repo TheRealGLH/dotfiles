@@ -1,14 +1,19 @@
 ## Installation
 
-- Bash & ZSH
-```sh
-git clone https://github.com/TheRealGLH/neovim-config.git "${XDG_CONFIG_HOME:-$HOME/.config}"/nvim
+This config is part of the dotfiles repo (it used to be its own repo,
+neovim-config, and was folded in with its history). Clone the dotfiles repo,
+then link this folder to Neovim's config location:
+
+- macOS / Linux / WSL: `stow neovim` from the dotfiles root (or `install_all.sh`).
+  NixOS links it through Home Manager instead.
+
+- Windows: a directory junction (no admin rights or Developer Mode needed)
+```bat
+mklink /J "%LOCALAPPDATA%\nvim" "C:\path\to\dotfiles\neovim\.config\nvim"
 ```
 
-- Powershell
-```
-git clone https://github.com/TheRealGLH/neovim-config.git $env:USERPROFILE\AppData\Local\nvim\ 
-```
+Neovim writes its plugin lockfile (`nvim-pack-lock.json`) into this folder.
+Commit it to sync plugin versions across machines.
 
 ## Plugin Manager (Neovim 0.12)
 
